@@ -1,0 +1,68 @@
+Cahier de texte – Application WPF de gestion des utilisateurs
+
+1. Objectif
+L’application permet de gérer les utilisateurs (salariés), les sites et les services d’une organisation. Elle offre des fonctionnalités de consultation, de recherche, de création, de modification et de suppression des utilisateurs, ainsi que la gestion des sites et services associés.
+
+2. Fonctionnalités principales
+2.1 Authentification
+• Page de connexion avec vérification des identifiants (email + mot de passe).
+• Gestion de l’état de connexion/déconnexion.
+2.2 Gestion des utilisateurs
+• Affichage de la liste des utilisateurs avec leurs informations principales (nom, prénom, email, téléphones, site, service).
+• Recherche par nom/prénom, filtrage par site et service.
+• Consultation du détail d’un utilisateur.
+• Création, modification et suppression d’un utilisateur via un formulaire dédié.
+• Validation des champs obligatoires et du format de l’email.
+2.3 Gestion des sites
+• Affichage de la liste des sites.
+• Création, modification et suppression d’un site.
+2.4 Gestion des services
+• Affichage de la liste des services.
+• Création, modification et suppression d’un service.
+
+3. Modèle de données
+Utilisateur (User)
+• Id (int)
+• Nom (string)
+• Prénom (string)
+• Téléphone fixe (string)
+• Téléphone portable (string)
+• Email (string)
+• Mot de passe (string)
+• SiteId (int, FK)
+• ServiceId (int, FK)
+• Navigation : Site, Service
+Site (Site)
+• Id (int)
+• Nom (string)
+• Navigation : Liste d’utilisateurs
+Service (Service)
+• Id (int)
+• Nom (string)
+• Navigation : Liste d’utilisateurs
+
+4. Relations
+• Un utilisateur appartient à un seul site et un seul service.
+• Un site regroupe plusieurs utilisateurs.
+• Un service regroupe plusieurs utilisateurs.
+
+5. Interface utilisateur
+• Fenêtre principale avec navigation entre les pages (Accueil, Utilisateurs, Sites, Services).
+• DataGrid pour l’affichage des listes.
+• ComboBox pour le filtrage.
+• Formulaires pour la saisie et la modification des entités.
+
+6. Technologies
+• C# 12.0, .NET 8, WPF
+• Entity Framework Core (SQLite)
+• Architecture MVVM simplifiée
+
+7. Sécurité
+• Authentification requise pour accéder à la gestion des entités.
+• Mot de passe stocké en clair (à améliorer pour la production).
+
+8. Évolutions possibles
+• Ajout de rôles utilisateurs (admin, employé…)
+• Gestion des droits d’accès
+• Pagination des listes
+• Sécurisation des mots de passe

@@ -1,0 +1,40 @@
+<Page x:Class="indiv_wpf.Pages.UsersCrudPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:indiv_wpf.Pages"
+      mc:Ignorable="d"
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Gestion des Salariés">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- En-tête avec bouton Créer -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Gestion des Salariés" FontSize="24" FontWeight="Bold" VerticalAlignment="Center"/>
+            <Button x:Name="btnCreer" Content="Créer un nouveau salarié" Click="BtnCreer_Click"
+                    HorizontalAlignment="Right" Padding="15,8" Background="#27AE60" Foreground="White"
+                    BorderThickness="0" Cursor="Hand"/>
+        </Grid>
+
+        <!-- Liste des utilisateurs -->
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Padding="15">
+            <DataGrid x:Name="dgUsers" AutoGenerateColumns="False" IsReadOnly="True"
+                      SelectionMode="Single" MouseDoubleClick="DgUsers_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="*"/>
+                    <DataGridTextColumn Header="Prénom" Binding="{Binding Prenom}" Width="*"/>
+                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+                    <DataGridTextColumn Header="Téléphone Portable" Binding="{Binding TelephonePortable}" Width="*"/>
+                    <DataGridTextColumn Header="Site" Binding="{Binding Site.Nom}" Width="*"/>
+                    <DataGridTextColumn Header="Service" Binding="{Binding Service.Nom}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>
